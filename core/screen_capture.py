@@ -1,21 +1,40 @@
-import mss
+"""Capture the virtual desktop and preserve screen coordinate metadata."""
+
 import numpy as np
-import cv2
+
+from core.screen_frame import ScreenFrame
 
 
 class ScreenCapture:
+    def __init__(self, capture_client=None):
+        if capture_client is None:
+            import mss
 
-    def __init__(self):
-        self.sct = mss.mss()
+            capture_client = mss.mss()
+        self._capture_client = capture_client
 
-    def capture(self):
+    def capture_frame(self) -> ScreenFrame:
+        """Capture the complete virtual desktop, including all monitors."""
+        monitor = self._capture_client.monitors[0]
+        screenshot = np.asarray(self._capture_client.grab(monitor))
+        if screenshot.ndim != 3 or screenshot.shape[2] < 3:
+            raise RuntimeError("Screen capture returned an invalid color image.")
 
-        monitor = self.sct.monitors[1]
+        # MSS returns BGRA. Keep the BGR channels expected by OpenCV and OCR.
+        image = screenshot[:, :, :3].copy()
+        return ScreenFrame(
+            image=image,
+            x=int(monitor["left"]),
+            y=int(monitor["top"]),
+            width=int(monitor["width"]),
+            height=int(monitor["height"]),
+        )
 
-        screenshot = self.sct.grab(monitor)
+    def capture(self) -> np.ndarray:
+        """Return a BGR image for callers using the original capture API."""
+        return self.capture_frame().image
 
-        img = np.array(screenshot)
-
-        img = cv2.cvtColor(img, cv2.COLOR_BGRA2BGR)
-
-        return img
+    def close(self) -> None:
+        close = getattr(self._capture_client, "close", None)
+        if close is not None:
+            close()
