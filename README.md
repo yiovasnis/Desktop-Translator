@@ -33,3 +33,7 @@ The capture service records the virtual desktop with its absolute origin, includ
 
 ## tests
 - Contains tests used to validate the application's behavior.
+
+## Running in the system tray
+
+Run the application with `python main.py`. It starts with translation active in the system tray. Use the tray menu to activate or deactivate translation and to exit the application. Double-clicking the icon toggles translation activity.
