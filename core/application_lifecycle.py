@@ -1,4 +1,4 @@
-﻿"""Background process lifecycle for Desktop Translator."""
+"""Background process lifecycle for Desktop Translator."""
 
 from threading import Event
 from typing import Optional

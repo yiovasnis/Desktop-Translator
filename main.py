@@ -1,4 +1,4 @@
-﻿"""Desktop Translator application entry point."""
+"""Desktop Translator application entry point."""
 
 from core.application_lifecycle import ApplicationLifecycle
 

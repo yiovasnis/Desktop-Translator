@@ -1,4 +1,4 @@
-﻿import unittest
+import unittest
 
 from core.application_lifecycle import ApplicationLifecycle
 
