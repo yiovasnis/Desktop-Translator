@@ -5,8 +5,12 @@ img2pdf==0.6.3
 kiwisolver==1.5.0
 lxml==6.1.1
 matplotlib==3.11.0
+mss>=10.0,<11.0
 numpy==2.5.0
+paddleocr==3.8.0
+paddlepaddle==3.3.1
 packaging==26.2
+PySide6>=6.10,<7
 pandas==3.0.3
 pikepdf==10.9.1
 pillow==12.2.0
@@ -14,5 +18,6 @@ pyparsing==3.3.2
 PyPDF2==3.0.1
 pypdfium2==5.10.1
 python-dateutil==2.9.0.post0
+pywin32>=306; sys_platform == 'win32'
 six==1.17.0
 tzdata==2026.2
