@@ -30,6 +30,6 @@ Aplicación de escritorio para detectar texto en pantalla en tiempo real y tradu
 ## tests
 - Contains tests used to validate the application's behavior.
 
-## Application lifecycle
+## Running in the system tray
 
-Run the background process during development with `python main.py`. It starts with translation active, waits for a shutdown request, and can be stopped with `Ctrl+C`. The lifecycle controller also supports deactivating and reactivating translation without stopping the process; system tray controls are tracked separately in Issue #12.
+Run the application with `python main.py`. It starts with translation active in the system tray. Use the tray menu to activate or deactivate translation and to exit the application. Double-clicking the icon toggles translation activity.
